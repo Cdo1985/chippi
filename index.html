@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FieldInspect Pro | Safety Check</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --success: #16a34a;
+            --danger: #dc2626;
+            --bg: #f3f4f6;
+            --card: #ffffff;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            margin: 0;
+            padding: 15px;
+            color: #1f2937;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            margin-bottom: 20px;
+        }
+
+        .sync-status {
+            font-size: 12px;
+            font-weight: 800;
+            padding: 4px 12px;
+            border-radius: 20px;
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        h2 { margin-top: 0; font-size: 1.2rem; }
+
+        .form-group { margin-bottom: 25px; }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+
+        /* Large Touch Targets for Field Work */
+        .btn-group {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-check {
+            flex: 1;
+            padding: 18px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            background: #f9fafb;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-check.pass.active {
+            background: var(--success);
+            color: white;
+            border-color: var(--success);
+        }
+
+        .btn-check.fail.active {
+            background: var(--danger);
+            color: white;
+            border-color: var(--danger);
+        }
+
+        /* Conditional Section */
+        #hazard-report {
+            display: none;
+            background: #fef2f2;
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 15px;
+            border: 1px solid #fee2e2;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 1rem;
+            margin-top: 10px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 20px;
+            border-radius: 14px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            margin-top: 20px;
+            box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.3);
+        }
+
+        .camera-btn {
+            background: white;
+            border: 2px dashed #f87171;
+            color: #dc2626;
+            width: 100%;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 style="font-size: 1.4rem;">Site: Oak Ridge</h1>
+        <span class="sync-status">● ONLINE</span>
+    </header>
+
+    <div class="card">
+        <div class="form-group">
+            <label>1. Scaffolding is level and secured?</label>
+            <div class="btn-group">
+                <button class="btn-check pass" onclick="setCheck(this, 'pass')">PASS</button>
+                <button class="btn-check fail" onclick="setCheck(this, 'fail')">FAIL</button>
+            </div>
+            
+            <div id="hazard-report">
+                <label style="color: #991b1b; font-size: 0.9rem;">Describe Hazard:</label>
+                <textarea rows="3" placeholder="e.g. Missing base plate on south side..."></textarea>
+                <button class="camera-btn">📸 Capture Photo Evidence</button>
+            </div>
+        </div>
+
+        <button class="submit-btn" onclick="alert('Inspection Uploaded!')">COMPLETE INSPECTION</button>
+    </div>
+
+    <script>
+        function setCheck(btn, status) {
+            // Remove active class from siblings
+            const parent = btn.parentElement;
+            parent.querySelectorAll('.btn-check').forEach(b => b.classList.remove('active'));
+            
+            // Add active class to clicked button
+            btn.classList.add('active');
+
+            // Show hazard report if "FAIL"
+            const report = document.getElementById('hazard-report');
+            if (status === 'fail') {
+                report.style.display = 'block';
+            } else {
+                report.style.display = 'none';
+            }
+        }
+    </script>
+
+</body>
+</html>
